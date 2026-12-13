@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>你是哪一杯調酒？</title>
+  <script>
+    const QUIZ = {
+      title: '你是哪一杯調酒？',
+      masthead: 'Ted 的吧檯小測驗',
+      intro: '憑直覺選五題，看看今晚吧檯手 Ted 會幫你調哪一杯。',
+      startLabel: '開始',
+      resultLabel: '今晚你的調酒是',
+      replayLabel: '再玩一次',
+      bookingLabel: '追蹤吧檯手 Ted',
+      bookingUrl: 'https://www.instagram.com/tedliu_/',
+      sampleNote: '',
+
+      // Ted 改這裡：題目。drink 要對應下方某杯的 id，每選一次就為那杯加 1 分。
+      questions: [
+        {
+          prompt: '今晚你想怎麼開場？',
+          options: [
+            { text: '跟朋友先吃飯，來杯清爽的暖身', drink: 'mojito' },
+            { text: '跟姊妹聚會或約會，先拍照打卡', drink: 'sex-on-the-beach' },
+            { text: '已經吃飽了，想來點甜的收尾', drink: 'tiramisu' },
+            { text: '一個人下班，安靜坐在吧檯', drink: 'old-fashioned' }
+          ]
+        },
+        {
+          prompt: '你平常喝酒的習慣是？',
+          options: [
+            { text: '酒量還行，但一定要甜才喝得下去', drink: 'tiramisu' },
+            { text: '不太常喝，怕酒味太重', drink: 'mojito' },
+            { text: '喜歡喝得出酒本身的味道', drink: 'old-fashioned' },
+            { text: '喜歡喝起來像果汁的', drink: 'sex-on-the-beach' }
+          ]
+        },
+        {
+          prompt: '吃完一頓大餐，你接下來最想要？',
+          options: [
+            { text: '一盤漂亮的水果', drink: 'sex-on-the-beach' },
+            { text: '一塊濃濃的巧克力蛋糕', drink: 'tiramisu' },
+            { text: '清爽的東西解膩', drink: 'mojito' },
+            { text: '找個位子坐著慢慢聊', drink: 'old-fashioned' }
+          ]
+        },
+        {
+          prompt: '你今天的心情比較像？',
+          options: [
+            { text: '累了一整天，想靜一下', drink: 'old-fashioned' },
+            { text: '甜甜的，想被寵一下', drink: 'sex-on-the-beach' },
+            { text: '輕鬆，夜晚才剛開始', drink: 'mojito' },
+            { text: '起伏很大，不是很嗨就是很想放空', drink: 'tiramisu' }
+          ]
+        },
+        {
+          prompt: '朋友最常怎麼形容你？',
+          options: [
+            { text: '隨和、好相處', drink: 'mojito' },
+            { text: '沉穩、話不多但很可靠', drink: 'old-fashioned' },
+            { text: '嘴硬心軟的甜點控', drink: 'tiramisu' },
+            { text: '愛漂亮、少女心', drink: 'sex-on-the-beach' }
+          ]
+        }
+      ],
+
+      // Ted 改這裡：結果。同分時，以排在前面的酒為結果。
+      results: [
+        {
+          id: 'mojito', name: 'Mojito', flavor: '清爽、薄荷、微酸',
+          description: '你是整晚的第一杯，Mojito。清爽薄荷味、酒感低、微酸，不常喝酒也能輕鬆入口，最適合跟朋友吃飯配餐，當作今晚的開場。'
+        },
+        {
+          id: 'sex-on-the-beach', name: 'Sex on the Beach', flavor: '酸甜、水果、漸層',
+          description: '你是最漂亮的那一杯，Sex on the Beach。水果調酒、酸甜、酒感低，杯裡有漸層、杯口有裝飾，適合聚會和約會，端上桌大家都會先拍照。'
+        },
+        {
+          id: 'tiramisu', name: 'Tiramisu 提拉米蘇', flavor: '咖啡、巧克力、香草',
+          description: '你是喝的甜點，提拉米蘇。濃濃的香草、咖啡、巧克力，很甜，但酒感比較烈，適合飯後收尾；開心想嗨、難過想放空，都可以點這杯。'
+        },
+        {
+          id: 'old-fashioned', name: 'Old Fashioned', flavor: '烈、回甘、柑橘',
+          description: '你是成熟的那一杯，Old Fashioned。烈酒、回甘，還有柑橘香氣，適合下班累了，一個人坐在吧檯，配著餐點慢慢喝。'
+        }
+      ]
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: #fcf0dd;
+      background: #180e0e;
+      --gold: #f7c784;
+      --pale: #e3c8ad;
+      --ink: #341b13;
+      --display: Georgia, "Noto Serif TC", "Songti TC", "Microsoft JhengHei", serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; min-width: 0; }
+    h1, h2, p { margin: 0; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid #ffe0a4; outline-offset: 4px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .bar {
+      --counter: 558px;
+      position: relative;
+      isolation: isolate;
+      min-height: max(100svh, 740px);
+      overflow: clip;
+      background: radial-gradient(ellipse 370px 460px at 50% 110px, #6c3a27, transparent 82%), #201315;
+    }
+    .bar[data-screen="game"] { --counter: 522px; }
+    .bar[data-screen="result"] { --counter: 373px; }
+    .scenery { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+    .arch {
+      position: absolute;
+      top: 81px;
+      left: 50%;
+      width: min(86%, 480px);
+      height: calc(var(--counter) - 66px);
+      transform: translateX(-50%);
+      border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+      border: 1px solid #a9774e5c;
+      box-shadow: 0 0 0 7px #170e105c, 0 0 0 8px #a9774e33, inset 0 0 44px #170c11a0;
+      background: radial-gradient(ellipse at 50% 8%, #c4844f51, transparent 46%),
+        repeating-linear-gradient(90deg, transparent 0 15px, #1e121526 16px 17px), #3b2424;
+    }
+    .shelves { position: absolute; bottom: calc(100% - var(--counter) + 9px); left: 50%; width: 312px; height: 396px; opacity: .74; }
+    .shelves.left { transform: translateX(calc(-100% - clamp(84px, 18vw, 258px))); }
+    .shelves.right { transform: translateX(clamp(84px, 18vw, 258px)) scaleX(-1); }
+    .lamp { position: absolute; width: 114px; height: 119px; left: calc(50% - 57px); top: 48px; }
+    .lamp-glow {
+      position: absolute; top: 129px; left: 50%; width: min(96%, 590px); height: 440px;
+      transform: translateX(-50%); background: radial-gradient(ellipse at 50% 0%, #ffb55e2b, transparent 68%);
+    }
+    .counter {
+      position: absolute;
+      inset: var(--counter) 0 0;
+      background:
+        linear-gradient(180deg, #f6b978 0, #925031 2px, transparent 6px, #56291925 126px, #1c0e11 180px),
+        repeating-linear-gradient(5deg, #47231939 0 1px, transparent 1px 7px, #fcd18b0b 7px 9px, transparent 9px 19px),
+        radial-gradient(ellipse at 50% 0, #995339, #49251e 66%, #33191a);
+      box-shadow: 0 -12px 45px #1b0d13b3;
+    }
+    .counter::after {
+      content: ""; position: absolute; inset: 134px 0 0; border-top: 2px solid #ad654b66;
+      background: linear-gradient(#130b0bcc, #211315ad),
+        repeating-linear-gradient(90deg, transparent 0 70px, #93513a55 70px 72px);
+    }
+    .bar[data-screen="game"] .counter::after { top: 205px; }
+    .bar[data-screen="result"] .counter::after { top: 54px; }
+    .topbar {
+      height: 63px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 0 clamp(16px, 5vw, 54px); border-bottom: 1px solid #b4784740; background: #1b1113dc;
+    }
+    .wordmark { display: flex; gap: 9px; align-items: center; color: var(--gold); font-family: var(--display); font-size: 15px; letter-spacing: .12em; }
+    .wordmark svg { width: 27px; height: 27px; }
+    .sound {
+      width: 48px; height: 48px; border: 1px solid #b47f5359; border-radius: 50%; background: #2e1d1c;
+      color: var(--gold); display: grid; place-items: center;
+    }
+    .sound svg { width: 20px; height: 20px; }
+    .sound:hover, .sound[aria-pressed="true"] { background: #65372a; }
+    .screen { width: min(100%, 620px); margin-inline: auto; text-align: center; position: relative; }
+    .button {
+      min-height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 10px 25px; border: 1px solid #ffd497; border-radius: 999px; color: var(--ink);
+      background: linear-gradient(135deg, #ffe0a7, #edaa65 88%); text-decoration: none;
+      font-weight: 800; box-shadow: 0 4px 0 #86482d, 0 10px 26px #10090c70; line-height: 1.3;
+    }
+    .button:hover { filter: brightness(1.12); }
+    .button:active { transform: translateY(2px); }
+    .button svg { width: 19px; height: 19px; }
+    .button.secondary { color: #fce7cd; border-color: #bd875d; background: #2e1a1b; box-shadow: none; }
+    .hero { padding: 121px 18px 36px; }
+    .hero h1 {
+      max-width: 620px; margin-inline: auto; font: 800 clamp(32px, 9vw, 59px)/1.19 var(--display);
+      letter-spacing: -.04em; color: #fff0d6; text-shadow: 0 3px #2a1417, 0 0 24px #e5944c50;
+    }
+    .intro { max-width: 21em; margin: 13px auto 0; color: var(--pale); font-size: 15px; line-height: 1.65; text-wrap: pretty; }
+    .hero-art { height: 253px; margin: 13px auto 13px; width: min(100%, 508px); display: block; overflow: visible; }
+    .hero .button { min-width: 170px; }
+    .sample { margin: 16px auto 0; color: var(--pale); font-size: 13px; }
+    .game { padding: 64px 14px 28px; }
+    .bubble {
+      position: relative; width: min(100%, 410px); min-height: 84px; display: grid; align-content: center; gap: 4px;
+      margin: auto; padding: 10px 14px 12px; background: #2f1b1df5; border: 1px solid #bb8758;
+      border-radius: 17px; box-shadow: 0 5px 18px #150b0e81, inset 0 0 19px #ca805618;
+    }
+    .bubble::after {
+      content: ""; position: absolute; top: 100%; left: calc(50% - 6px); width: 12px; height: 12px;
+      background: #2f1b1d; border: solid #bb8758; border-width: 0 1px 1px 0; transform: translateY(-6px) rotate(45deg);
+    }
+    .speaker { color: var(--gold); font-size: 12px; font-weight: 750; letter-spacing: .12em; }
+    .prompt { font-size: clamp(18px, 4.7vw, 23px); line-height: 1.38; text-wrap: balance; }
+    .mixing { height: 269px; position: relative; display: grid; place-items: center; }
+    .mixing::before {
+      content: ""; position: absolute; top: 51px; width: min(66%, 280px); height: 223px;
+      background: radial-gradient(ellipse, #eba85d5c, transparent 68%); pointer-events: none;
+    }
+    .shaker-wrap { width: 145px; height: 209px; position: absolute; bottom: 6px; left: calc(50% - 72.5px); transform-origin: 50% 27%; }
+    .shaker { width: 100%; height: 100%; display: block; overflow: visible; }
+    .layer { transition: y .22s ease-out, height .22s ease-out; }
+    .shaker-wrap.is-shaking { animation: shake 1.2s ease-in-out both; }
+    @keyframes shake {
+      0%, 100% { transform: translate(0) rotate(0); }
+      12%, 36%, 60%, 84% { transform: translate(-39px, 9px) rotate(-24deg); }
+      24%, 48%, 72%, 94% { transform: translate(38px, -14px) rotate(24deg); }
+    }
+    .mixed-glass {
+      position: absolute; bottom: 1px; left: calc(50% + 12px); width: 95px; height: 113px;
+      color: var(--drink-color); animation: appear .25s ease-out both;
+    }
+    .drink-liquid { opacity: var(--liquid, 1); transition: opacity .28s; }
+    .drink-detail { opacity: var(--garnish, 1); transition: opacity .28s; }
+    .mixed-glass { --liquid: 0; --garnish: 0; }
+    .mixed-glass.filled { --liquid: 1; }
+    .mixing.serving .shaker-wrap { transform: translate(-37px, -39px) rotate(104deg); transition: transform .29s ease-in-out; }
+    .status {
+      position: absolute; top: 19px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 8px; white-space: nowrap; pointer-events: none;
+      color: #f8dfb9; font-size: 12px;
+    }
+    .status-icons { display: flex; gap: 5px; }
+    .status-icons svg { width: 12px; height: 19px; color: #b99172; }
+    .status-icons .full { color: var(--bottle-light); }
+    .answers {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      list-style: none; width: min(100%, 498px); margin: 0 auto; padding: 0;
+    }
+    [data-drink="mojito"] { --bottle-light: #d9efb7; --bottle-mid: #86b195; --bottle-dark: #23483a; }
+    [data-drink="sex-on-the-beach"] { --bottle-light: #ffd3c2; --bottle-mid: #db8f89; --bottle-dark: #722f3c; }
+    [data-drink="tiramisu"] { --bottle-light: #f0d8e8; --bottle-mid: #b78ea8; --bottle-dark: #50354c; }
+    [data-drink="old-fashioned"] { --bottle-light: #ffe2a4; --bottle-mid: #dfa159; --bottle-dark: #653813; }
+    .answer-card {
+      position: relative; display: grid; place-items: center; isolation: isolate;
+      width: 100%; height: 100%; min-height: 68px; padding: 10px 13px;
+      border: 1px solid var(--bottle-light, #ffe2a4); border-radius: 9px;
+      background: radial-gradient(ellipse at 30% 0, #fff8dd88, transparent 75%),
+        repeating-linear-gradient(112deg, #fff6d010 0 1px, transparent 1px 3px),
+        linear-gradient(150deg, var(--bottle-light, #ffe2a4), var(--bottle-mid, #dfa159));
+      color: #28171a;
+      font-size: 17px; line-height: 1.24; font-weight: 800; text-wrap: pretty; overflow-wrap: anywhere;
+      box-shadow: 0 3px 0 var(--bottle-dark, #653813), 0 6px 11px #160b1180;
+      touch-action: manipulation;
+    }
+    .answer-card::before, .answer-card::after {
+      content: ""; position: absolute; pointer-events: none;
+    }
+    .answer-card::before { inset: 4px; border: 1px solid #39232270; border-radius: 5px; }
+    .answer-card::after {
+      inset: 6px; border-radius: 3px;
+      background: radial-gradient(circle at 2px 2px, #fff3d6 2px, transparent 2.5px) top left,
+        radial-gradient(circle at calc(100% - 2px) 2px, #fff3d6 2px, transparent 2.5px) top right,
+        radial-gradient(circle at 2px calc(100% - 2px), #fff3d6 2px, transparent 2.5px) bottom left,
+        radial-gradient(circle at calc(100% - 2px) calc(100% - 2px), #fff3d6 2px, transparent 2.5px) bottom right;
+    }
+    .answer-card:not(:disabled):hover { translate: 0 -2px; filter: brightness(1.08); }
+    .answer-card:not(:disabled):active { translate: 0 2px; }
+    .answer-card:disabled { cursor: default; }
+    .answer-card.selected { box-shadow: 0 0 0 2px #fff0c9, 0 0 18px var(--bottle-mid); }
+    .flying-bottle {
+      position: absolute; width: 114px; height: 174px; z-index: 5; pointer-events: none;
+      transform-origin: 57px 22px; overflow: visible;
+      filter: drop-shadow(0 7px 8px #150b12b3);
+    }
+    .flight-cap { animation: uncover .18s .13s ease-out both; }
+    @keyframes uncover { to { opacity: 0; transform: translateY(-14px); } }
+    .stream {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; overflow: visible;
+      opacity: 0; transition: opacity .1s; filter: drop-shadow(0 0 4px #fbeaaf78);
+    }
+    .stream.flowing { opacity: 1; }
+    .stream .water { fill: none; stroke: var(--stream-color); stroke-width: 5; stroke-linecap: round; }
+    .stream .ripples { fill: none; stroke: #fff3d8bd; stroke-width: 2; stroke-dasharray: 10 17; animation: stream .28s linear infinite; }
+    @keyframes stream { to { stroke-dashoffset: -27; } }
+    .shake-actions { min-height: 181px; padding-top: 46px; }
+    .shake-actions .button { min-width: 172px; font-size: 19px; }
+    .shake-actions .button:disabled { cursor: default; opacity: .72; }
+    .motion-enable {
+      display: block; margin: 5px auto 0; min-height: 48px; border: 0; background: transparent;
+      color: #ffdfb0; text-decoration: underline; text-underline-offset: 4px; font-size: 14px;
+    }
+    .motion-hint { color: #f1d0ae; margin-top: 13px; font-size: 13px; }
+    .result { padding: 85px 22px 44px; }
+    .result-art { color: var(--drink-color); width: min(100%, 340px); height: 234px; margin: 0 auto 4px; position: relative; }
+    .result-art::before {
+      content: ""; position: absolute; inset: -19px 3% 6%; border-radius: 50%;
+      background: radial-gradient(ellipse, var(--drink-color), transparent 67%); opacity: .31;
+    }
+    .result-art svg { position: relative; width: 100%; height: 100%; overflow: visible; }
+    .result-art .finished { animation: reveal .6s cubic-bezier(.2,.8,.22,1) both; transform-origin: 50% 91%; }
+    .confetti { animation: appear .8s .14s both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(12px) scale(.83); } }
+    @keyframes appear { from { opacity: 0; } }
+    .result-copy { max-width: 440px; margin: auto; }
+    .result-kicker { font-size: 13px; font-weight: 750; letter-spacing: .16em; color: var(--gold); }
+    .result-name {
+      color: #fff2da; font: 750 clamp(32px, 9.4vw, 58px)/1.07 var(--display);
+      letter-spacing: -.025em; overflow-wrap: anywhere; margin: 7px 0 9px;
+    }
+    .flavor { color: var(--drink-color); font-size: 15px; font-weight: 750; letter-spacing: .12em; }
+    .description { margin: 17px auto 22px; max-width: 29em; color: #ecd6c1; font-size: 15px; line-height: 1.78; text-wrap: pretty; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .actions .button { padding-inline: 17px; }
+    @media (min-width: 700px) {
+      .bar { --counter: 602px; }
+      .bar[data-screen="game"] { --counter: 547px; }
+      .bar[data-screen="result"] { --counter: 407px; }
+      .hero { padding-top: 134px; }
+      .hero-art { height: 281px; margin-top: 16px; margin-bottom: 17px; }
+      .game { padding-top: 72px; }
+      .mixing { height: 286px; }
+      .result { padding-top: 92px; }
+      .result-art { height: 262px; }
+      .answer-card { min-height: 72px; font-size: 18px; }
+    }
+    @media (max-width: 355px) {
+      .game { padding-inline: 8px; }
+      .answer-card { font-size: 16px; padding-inline: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .10s !important; animation-delay: 0s !important; transition-duration: .07s !important; }
+      .shaker-wrap.is-shaking { animation-name: appear; }
+      .answer-card:not(:disabled):hover, .answer-card:not(:disabled):active, .button:active { translate: none; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#613a28"/><stop offset=".31" stop-color="#e8ae70"/><stop offset=".47" stop-color="#fff0b5"/>
+        <stop offset=".69" stop-color="#ac6842"/><stop offset="1" stop-color="#492722"/>
+      </linearGradient>
+      <linearGradient id="glass">
+        <stop stop-color="#fff9d3" stop-opacity=".56"/><stop offset=".13" stop-color="#fff2d0" stop-opacity=".16"/>
+        <stop offset=".52" stop-color="#fff5dd" stop-opacity=".017"/><stop offset=".83" stop-color="#ffd8a5" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#fff0c3" stop-opacity=".54"/>
+      </linearGradient>
+      <linearGradient id="mint-liquid" x2="0" y2="1">
+        <stop stop-color="#bded96" stop-opacity=".77"/><stop offset=".53" stop-color="#7bc68b"/><stop offset="1" stop-color="#3c7f66"/>
+      </linearGradient>
+      <linearGradient id="sunset-liquid" x2="0%" y2="100%">
+        <stop stop-color="#c82a42"/><stop offset=".34" stop-color="#ed484d"/>
+        <stop offset=".60" stop-color="#ff9040"/><stop offset=".84" stop-color="#ffce55"/>
+        <stop offset="1" stop-color="#ffe47b"/>
+      </linearGradient>
+      <linearGradient id="coffee-liquid" x2="0" y2="1">
+        <stop stop-color="#eabf98"/><stop offset=".24" stop-color="#b67e60"/><stop offset="1" stop-color="#5d342b"/>
+      </linearGradient>
+      <linearGradient id="amber-liquid" x2="0" y2="1">
+        <stop stop-color="#ffe099"/><stop offset=".45" stop-color="#e9a14e"/><stop offset="1" stop-color="#ab5428"/>
+      </linearGradient>
+      <radialGradient id="shadow"><stop stop-color="#180a12" stop-opacity=".86"/><stop offset="1" stop-color="#1a0d12" stop-opacity="0"/></radialGradient>
+      <radialGradient id="backlight"><stop stop-color="#e2904b" stop-opacity=".52"/><stop offset="1" stop-color="#ca7847" stop-opacity="0"/></radialGradient>
+      <clipPath id="shaker-inner"><path d="M20 40H120L107 177Q105 186 98 187H42Q34 186 32 177Z"/></clipPath>
+      <symbol id="shaker-body" viewBox="0 0 140 204">
+        <path d="M13 40H127L112 178Q110 192 98 192H42Q30 192 28 178Z" fill="url(#glass)" stroke="#ffe3b6" stroke-opacity=".8" stroke-width="1.5"/>
+        <path d="M22 51l13 121q1 11 8 13M116 58l-10 106" fill="none" stroke="#fff0cf" stroke-opacity=".49" stroke-width="2.7" stroke-linecap="round"/>
+        <path d="M94 64h13m-10 15h9m-14 15h13m-11 15h9m-13 15h12" fill="none" stroke="#fff0cf" stroke-opacity=".63" stroke-linecap="round"/>
+        <path d="M31 176q39 8 78 0M40 187h59" fill="none" stroke="#fff0cf" stroke-opacity=".4"/>
+        <ellipse cx="70" cy="38" rx="57" ry="8" fill="#422b28" stroke="#f9d59e" stroke-width="1.4"/>
+        <path d="M13 38c0 10 114 10 114 0v8c0 10-114 10-114 0Z" fill="url(#brass)"/>
+        <ellipse cx="70" cy="37" rx="50" ry="4.4" fill="#200f13" stroke="#ffdfad" stroke-opacity=".69"/>
+      </symbol>
+      <symbol id="shaker-cap" viewBox="0 0 140 204">
+        <path d="M59 11h22l3 7q32 11 39 21c0 7-106 7-106 0q7-10 39-21Z" fill="url(#brass)" stroke="#ffdfaa" stroke-width="1.4"/>
+        <path d="M58 12V7c1-5 23-5 24 0v5c0 4-24 4-24 0Z" fill="url(#brass)" stroke="#ffdfaa"/>
+        <path d="M34 34q17-9 26-12" fill="none" stroke="#ffe6b4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="bottle-icon" viewBox="0 0 14 22">
+        <path d="M5 2h4v5l3 4v8q0 2-2 2H4q-2 0-2-2v-8l3-4Z" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" fill="none"/>
+        <path d="M4 2h6M4.5 13h5v4h-5Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="bottle-full" viewBox="0 0 14 22">
+        <use href="#bottle-icon"/><path d="M3 11h8v8l-1 1H4l-1-1Z" fill="currentColor"/><path d="M5 14h4v2H5Z" fill="#412527" opacity=".5"/>
+      </symbol>
+      <symbol id="display-bottle" viewBox="0 0 56 134">
+        <path d="M21 10h14v28c0 8 16 13 17 22v61q0 8-8 8H12q-8 0-8-8V60c1-9 17-14 17-22Z" fill="currentColor" stroke="#e7ad79" stroke-opacity=".6" stroke-width="1.3"/>
+        <path d="M21 10h14v28c0 8 16 13 17 22v61q0 8-8 8H12q-8 0-8-8V60c1-9 17-14 17-22Z" fill="url(#glass)" opacity=".55"/>
+        <path d="M18 4q0-2 3-2h14q3 0 3 2v12H18Z" fill="url(#brass)" stroke="#c08c64"/>
+        <path d="M11 73h34v37H11Z" fill="#eed0a0" opacity=".7"/>
+        <path d="M16 80h24m-18 23h12m-6-20 6 8-6 8-6-8Z" fill="none" stroke="#513229" stroke-opacity=".8"/>
+        <path d="M11 66v50m34 5H12" fill="none" stroke="#ffe1a6" stroke-opacity=".5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="shelf" viewBox="0 0 312 396">
+        <rect x="1" y="3" width="310" height="388" rx="20" fill="#180f15" stroke="#a56a46" stroke-opacity=".52"/>
+        <rect x="9" y="13" width="294" height="366" rx="14" fill="#422a2a" stroke="#9b6344" stroke-opacity=".29"/>
+        <ellipse cx="155" cy="139" rx="165" ry="110" fill="url(#backlight)"/>
+        <ellipse cx="155" cy="305" rx="164" ry="94" fill="url(#backlight)"/>
+        <g opacity=".8">
+          <use href="#display-bottle" x="22" y="65" width="42" height="103" color="#426057"/>
+          <use href="#display-bottle" x="70" y="40" width="46" height="128" color="#8d4d38"/>
+          <use href="#display-bottle" x="125" y="79" width="38" height="89" color="#87503b"/>
+          <use href="#display-bottle" x="174" y="53" width="47" height="115" color="#715747"/>
+          <use href="#display-bottle" x="230" y="31" width="56" height="137" color="#4c6e57"/>
+          <use href="#display-bottle" x="18" y="235" width="52" height="128" color="#7f4937"/>
+          <use href="#display-bottle" x="78" y="253" width="46" height="110" color="#5e674d"/>
+          <use href="#display-bottle" x="135" y="212" width="53" height="151" color="#8b4b42"/>
+          <use href="#display-bottle" x="191" y="260" width="41" height="103" color="#8e6545"/>
+          <use href="#display-bottle" x="246" y="224" width="45" height="139" color="#506157"/>
+        </g>
+        <path d="M9 170h294m-294 194h294" stroke="#28171a" stroke-width="15"/>
+        <path d="M9 163h294m-294 194h294" stroke="#dfa271" stroke-width="2" stroke-opacity=".73"/>
+        <path d="M11 187h288m-288 194h288" stroke="#eabc80" stroke-width="1" stroke-opacity=".38"/>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 20 20">
+        <path d="M10 0q1 9 10 10-9 1-10 10Q9 11 0 10 9 9 10 0Z" fill="currentColor"/>
+      </symbol>
+      <symbol id="mint-leaf" viewBox="0 0 44 28">
+        <path d="M1 25Q10 2 42 2C42 19 28 31 1 25Z" fill="#6abf68" stroke="#a1e58b"/>
+        <path d="M3 24 36 5M16 16l1-8m7 3 9 1" fill="none" stroke="#306a51" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="lime" viewBox="0 0 68 37">
+        <path d="M2 3h64A32 32 0 0 1 2 3Z" fill="#3f8e57" stroke="#e0f6aa" stroke-width="2"/>
+        <path d="M7 6h54A27 25 0 0 1 7 6Z" fill="#b6de69"/>
+        <path d="M34 6v22M34 6 16 21M34 6l18 15" stroke="#edf6b5" stroke-width="2"/>
+      </symbol>
+      <symbol id="mojito-glass" viewBox="0 0 200 240">
+        <path d="M49 63h102l-8 144q-1 12-12 14H69q-11-2-12-14Z" fill="url(#glass)" stroke="#ffedd5" stroke-width="1.5"/>
+        <path class="drink-liquid" d="M53 95q46-12 94 0l-7 112q0 8-10 10H70q-10-2-10-10Z" fill="url(#mint-liquid)"/>
+        <g class="drink-detail">
+          <path d="M58 104l20-15 19 14-11 23-23-3Zm40 32 18-22 22 14-6 24-23 5Zm-34 26 21-12 16 18-9 23-24-3Zm39 26 17-16 18 15-4 20-21 3Z" fill="#eeeecb" fill-opacity=".43" stroke="#eff9cb" stroke-opacity=".74"/>
+          <use href="#lime" x="47" y="125" width="61" height="33" transform="rotate(-42 76 142)"/>
+          <use href="#mint-leaf" x="90" y="152" width="38" height="24" transform="rotate(30 105 160)"/>
+          <path d="M121 40 106 173" stroke="#fcf3b9" stroke-width="4" opacity=".6"/>
+          <g fill="#e6ffd7" opacity=".76"><circle cx="98" cy="116" r="2"/><circle cx="118" cy="162" r="2.5"/><circle cx="83" cy="198" r="3"/><circle cx="131" cy="102" r="2"/><circle cx="73" cy="146" r="2"/></g>
+        </g>
+        <ellipse cx="100" cy="63" rx="51" ry="9" fill="#d9e8aa" fill-opacity=".18" stroke="#fff3d1" stroke-width="1.5"/>
+        <g class="drink-detail">
+          <path d="M83 64q7-17 2-39m-4 35Q70 40 59 34" fill="none" stroke="#91d07d" stroke-width="2.5"/>
+          <use href="#mint-leaf" x="76" y="18" width="42" height="27" transform="rotate(-19 83 37)"/>
+          <use href="#mint-leaf" x="49" y="26" width="43" height="26" transform="rotate(38 66 39)"/>
+          <use href="#mint-leaf" x="76" y="43" width="46" height="28"/>
+          <use href="#lime" x="111" y="44" width="56" height="31" transform="rotate(-27 138 57)"/>
+        </g>
+        <path d="M58 83l7 114m80-107-7 100m-69 24q35 5 62 0" fill="none" stroke="#fff8dc" stroke-opacity=".61" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="sex-on-the-beach-glass" viewBox="0 0 200 240">
+        <path d="M96 196h8v12q0 5 8 7l20 5q7 7-32 7t-32-7l20-5q8-2 8-7Z" fill="url(#glass)" stroke="#ffe5c9" stroke-width="1.5"/>
+        <path d="M49 67c4 19 19 34 17 50-2 15-12 30-8 47 4 22 23 34 42 34s38-12 42-34c4-17-6-32-8-47-2-16 13-31 17-50Z" fill="url(#glass)" stroke="#ffe5c9" stroke-width="1.6"/>
+        <path class="drink-liquid" d="M57 86q43-9 86 0c-5 12-14 20-13 33 2 15 12 31 8 46-5 19-22 30-38 30s-33-11-38-30c-4-15 6-31 8-46 1-13-8-21-13-33Z" fill="url(#sunset-liquid)"/>
+        <ellipse class="drink-liquid" cx="100" cy="86" rx="43" ry="5" fill="#ff6761" fill-opacity=".52"/>
+        <g class="drink-detail">
+          <path d="m76 116 20-14 22 12-5 23-25 5Zm29 40 17-14 11 14-4 20-20 4Zm-38-5 15-11 17 11-3 22-22 2Z" fill="#fff8cd" fill-opacity=".26" stroke="#fff1bd" stroke-opacity=".55"/>
+          <path d="M77 46l12 17 12 122" fill="none" stroke="#fff0b4" stroke-opacity=".67" stroke-width="4"/>
+          <g fill="#ffe6ad" opacity=".77"><circle cx="81" cy="185" r="2"/><circle cx="116" cy="185" r="3"/><circle cx="125" cy="133" r="2"/><circle cx="101" cy="137" r="2"/></g>
+        </g>
+        <ellipse cx="100" cy="67" rx="51" ry="9" fill="#ffd7aa" fill-opacity=".18" stroke="#ffe9c4" stroke-width="1.5"/>
+        <g class="drink-detail">
+          <path d="M128 30a38 38 0 0 1 41 46l-39-9Z" fill="#f49141" stroke="#ffd394" stroke-width="2.5"/>
+          <path d="M132 36a31 31 0 0 1 33 34l-31-6Z" fill="#ffc466"/>
+          <path d="M134 64l13-25m-13 25 23-17m-23 17 29-7" stroke="#fff1ac" stroke-width="1.7"/>
+          <path d="M112 64q0-29 16-34" fill="none" stroke="#a7af64" stroke-width="2.4"/>
+          <circle cx="112" cy="64" r="11" fill="#a92e48" stroke="#ec6b68"/>
+          <path d="M106 62q1-4 5-4" fill="none" stroke="#ffb2a0" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <path d="M56 77c8 17 19 29 15 46-3 15-10 28-6 40m77-82c-6 13-15 25-13 37m4 48q-8 20-27 25m-22 31q15 2 32 0" fill="none" stroke="#fff1d8" stroke-opacity=".58" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="tiramisu-glass" viewBox="0 0 200 240">
+        <path d="M97 130h6v72q0 10 8 12l21 4c5 5-69 7-65 0l22-4q8-2 8-12Z" fill="url(#glass)" stroke="#ffe7c9" stroke-width="1.6"/>
+        <path d="M22 67h156l-65 67q-13 14-26 0Z" fill="url(#glass)" stroke="#ffe7c9" stroke-width="1.6" stroke-linejoin="round"/>
+        <path class="drink-liquid" d="M35 78q64-11 130 0l-56 56q-9 10-18 0Z" fill="url(#coffee-liquid)"/>
+        <ellipse class="drink-liquid" cx="100" cy="78" rx="65" ry="11" fill="#d9a076"/>
+        <ellipse cx="100" cy="67" rx="78" ry="12" fill="#fff0d3" fill-opacity=".14" stroke="#ffeed5" stroke-width="1.5"/>
+        <g class="drink-detail">
+          <path d="M53 76q47-12 96 0-48 10-96 0Z" fill="#673e32" opacity=".65"/>
+          <g fill="#61362e" opacity=".87">
+            <circle cx="72" cy="75" r="2"/><circle cx="84" cy="70" r="1.6"/><circle cx="96" cy="75" r="2.7"/>
+            <circle cx="105" cy="72" r="2"/><circle cx="117" cy="78" r="2"/><circle cx="130" cy="74" r="2.2"/><circle cx="81" cy="80" r="1.5"/><circle cx="102" cy="81" r="1.5"/>
+          </g>
+          <path d="m116 60 21-31 8 6-19 30Z" fill="#8b5141" stroke="#cf9975"/>
+          <path d="m122 55 18-22m-14 26 17-21" stroke="#e8b08b" stroke-opacity=".58"/>
+          <path d="M87 60q-12-13 5-20t5-17m9 35q12-11 3-19" fill="none" stroke="#ffcf9d" stroke-opacity=".36" stroke-width="1.5" stroke-linecap="round"/>
+        </g>
+        <path d="m38 84 47 47m76-46-44 44m-15 21v45m-21 24h38" fill="none" stroke="#fff4d9" stroke-opacity=".64" stroke-width="2.1" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="old-fashioned-glass" viewBox="0 0 200 240">
+        <path d="M37 98h126l-10 106q-1 16-17 17H64q-16-1-17-17Z" fill="url(#glass)" stroke="#ffe8ba" stroke-width="1.6"/>
+        <path class="drink-liquid" d="M42 139q57-14 116 0l-7 64q-1 13-15 13H64q-14 0-15-13Z" fill="url(#amber-liquid)"/>
+        <g class="drink-detail">
+          <path d="m69 130 38-19 34 27-11 42-44 11-27-28Z" fill="#ffdd9e" fill-opacity=".6" stroke="#fff1c3" stroke-width="2"/>
+          <path d="m69 130 32 20 40-12m-40 12-15 41m-17-52 19 13m24 8 17-7" fill="none" stroke="#fff5cb" stroke-opacity=".73" stroke-width="1.6"/>
+        </g>
+        <ellipse cx="100" cy="98" rx="63" ry="11" fill="#ffebba" fill-opacity=".14" stroke="#ffeec7" stroke-width="1.5"/>
+        <g class="drink-detail">
+          <path d="M79 120c-30-11-36-40-11-56 24-16 57-3 59 15 1 13-12 20-20 11-6-7 0-15 7-14" fill="none" stroke="#a3522d" stroke-width="8" stroke-linecap="round"/>
+          <path d="M79 117c-30-11-36-40-11-56 24-16 57-3 59 15 1 13-12 20-20 11-6-7 0-15 7-14" fill="none" stroke="#ffb655" stroke-width="6" stroke-linecap="round"/>
+          <path d="M68 63q21-12 37-4" fill="none" stroke="#ffe6a0" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <path d="m47 120 8 78m6-51 7 52m21-48 3 50m16-50-1 50m31-54-6 52m22-78-8 78M50 202q50 13 100 0m-84 13h68" fill="none" stroke="#fff2cc" stroke-opacity=".53" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="confetti" viewBox="0 0 320 240">
+        <g color="#ffdca1"><use href="#spark" x="51" y="72" width="18" height="18"/><use href="#spark" x="243" y="66" width="19" height="19"/><use href="#spark" x="228" y="147" width="13" height="13"/><use href="#spark" x="82" y="137" width="9" height="9"/></g>
+        <g fill="none" stroke-linecap="round">
+          <path d="m79 46 9 7m-54 63 7-4m59-14 5 5m141 13 9 6m-36-79-4 7m58 51 7-7" stroke="currentColor" stroke-width="3"/>
+          <path d="m55 143 2 7m208-2 3-7M113 47l2-5m103 68 5-7" stroke="#e69b70" stroke-width="2"/>
+        </g>
+        <g fill="#ffdb99"><circle cx="67" cy="113" r="2"/><circle cx="267" cy="79" r="2"/><circle cx="237" cy="103" r="1.5"/><circle cx="78" cy="63" r="1.5"/></g>
+      </symbol>
+      <symbol id="speaker-icon" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main class="bar" id="bar" data-screen="start">
+    <div class="scenery" aria-hidden="true">
+      <div class="arch"></div>
+      <svg class="shelves left" viewBox="0 0 312 396"><use href="#shelf"/></svg>
+      <svg class="shelves right" viewBox="0 0 312 396"><use href="#shelf"/></svg>
+      <div class="lamp-glow"></div>
+      <svg class="lamp" viewBox="0 0 114 119">
+        <path d="M57 0v48" stroke="#100b10" stroke-width="3"/>
+        <path d="M51 47h12v11H51Z" fill="url(#brass)"/>
+        <ellipse cx="57" cy="77" rx="57" ry="39" fill="url(#backlight)"/>
+        <path d="M12 79q12-23 45-23t45 23Z" fill="url(#brass)" stroke="#e6af77"/>
+        <ellipse cx="57" cy="79" rx="45" ry="6" fill="#fbd49a" stroke="#ffedb9"/>
+        <ellipse cx="57" cy="79" rx="22" ry="3" fill="#fff1bc"/>
+      </svg>
+      <div class="counter"></div>
+    </div>
+    <header class="topbar">
+      <div class="wordmark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-opacity=".64"/>
+          <path d="M9 11h14l-7 7Zm7 7v6m-4 0h8m-2-13 3-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="masthead"></span>
+      </div>
+      <button class="sound" id="sound" type="button" aria-label="音效" aria-pressed="false" title="開啟音效">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <use href="#speaker-icon"/>
+          <path id="sound-off" d="m16 10 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path id="sound-on" d="M16 9q4 3 0 6m3-9q6 6 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" hidden/>
+        </svg>
+      </button>
+    </header>
+    <section class="screen hero" id="start-screen" aria-labelledby="title">
+      <h1 id="title" tabindex="-1"></h1>
+      <p class="intro" id="intro"></p>
+      <svg class="hero-art" aria-hidden="true" viewBox="0 0 380 253">
+        <ellipse cx="190" cy="229" rx="181" ry="23" fill="url(#shadow)"/>
+        <ellipse cx="190" cy="121" rx="151" ry="112" fill="url(#backlight)" opacity=".72"/>
+        <path d="M52 223q138-34 276 0l-29 14H81Z" fill="#2a1a1b" stroke="#d29a6b" stroke-opacity=".47"/>
+        <path d="M83 229h214m-197 4h180" stroke="#e8be80" opacity=".25"/>
+        <g color="#ffc98d">
+          <use href="#spark" x="85" y="46" width="14" height="14"/>
+          <use href="#spark" x="274" y="55" width="16" height="16"/>
+          <use href="#spark" x="116" y="79" width="7" height="7"/>
+          <use href="#spark" x="256" y="106" width="8" height="8"/>
+        </g>
+        <use href="#display-bottle" x="26" y="117" width="47" height="103" color="#776146"/>
+        <use href="#display-bottle" x="66" y="87" width="53" height="132" color="#416b53"/>
+        <use href="#display-bottle" x="267" y="99" width="52" height="119" color="#995238"/>
+        <use href="#display-bottle" x="310" y="133" width="40" height="86" color="#6e443e"/>
+        <g transform="translate(114 17) scale(1.08)">
+          <g clip-path="url(#shaker-inner)">
+            <path d="M24 143q46-12 94 0v51H24Z" fill="url(#amber-liquid)" opacity=".74"/>
+            <path d="m41 152 14-13 17 7-1 16-19 6Zm38 15 14-14 15 10-6 15-17 3Z" fill="#ffe5b2" fill-opacity=".54" stroke="#fff5cf" stroke-opacity=".59"/>
+            <circle cx="84" cy="153" r="2.2" fill="#ffe3a9"/><circle cx="62" cy="176" r="2.2" fill="#ffe3a9"/>
+          </g>
+          <use href="#shaker-body" width="140" height="204"/>
+          <use href="#shaker-cap" width="140" height="204"/>
+        </g>
+      </svg>
+      <button class="button" id="start" type="button">坐上吧檯
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+      </button>
+      <p class="sample" id="start-note" hidden></p>
+    </section>
+    <section class="screen game" id="game-screen" aria-labelledby="prompt" hidden>
+      <div class="bubble">
+        <p class="speaker">我是吧檯手 Ted</p>
+        <h2 class="prompt" id="prompt" tabindex="-1"></h2>
+      </div>
+      <div class="mixing" id="mixing">
+        <svg class="stream" id="stream" aria-hidden="true">
+          <path class="water"/><path class="ripples"/>
+        </svg>
+        <div class="status" role="status">
+          <span id="count"></span>
+          <span class="status-icons" id="status-icons" aria-hidden="true"></span>
+        </div>
+        <div class="shaker-wrap" id="shaker-wrap" aria-hidden="true">
+          <svg class="shaker" id="shaker" viewBox="0 0 140 204">
+            <ellipse id="shaker-shadow" cx="70" cy="192" rx="66" ry="10" fill="url(#shadow)"/>
+            <g id="layers" clip-path="url(#shaker-inner)"></g>
+            <use href="#shaker-body" width="140" height="204"/>
+            <use id="cap" href="#shaker-cap" width="140" height="204" hidden/>
+            <circle id="mouth" cx="70" cy="37" r="1" fill="none"/>
+          </svg>
+        </div>
+        <svg class="mixed-glass" id="mixed-glass" viewBox="0 0 200 240" aria-hidden="true" hidden>
+          <use id="mixed-drink" width="200" height="240"/>
+        </svg>
+      </div>
+      <ul class="answers" id="answers"></ul>
+      <div class="shake-actions" id="shake-actions" hidden>
+        <button class="button" id="shake" type="button">搖一搖！</button>
+        <p class="motion-hint" id="motion-hint" hidden>你也可以搖動手機。</p>
+        <button class="motion-enable" id="motion-enable" type="button" hidden>啟用手機搖動</button>
+      </div>
+    </section>
+    <section class="screen result" id="result-screen" aria-labelledby="result-name" hidden>
+      <div class="result-art">
+        <svg viewBox="0 0 320 240" aria-hidden="true">
+          <ellipse cx="160" cy="224" rx="113" ry="13" fill="url(#shadow)"/>
+          <use class="confetti" href="#confetti" width="320" height="240"/>
+          <use class="finished" id="finished-drink" x="60" width="200" height="240"/>
+        </svg>
+      </div>
+      <div class="result-copy">
+        <p class="result-kicker" id="result-label"></p>
+        <h2 class="result-name" id="result-name" tabindex="-1"></h2>
+        <p class="flavor" id="flavor"></p>
+        <p class="description" id="description"></p>
+        <div class="actions">
+          <button class="button secondary" id="replay" type="button">再調一杯</button>
+          <a class="button" id="book" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <p class="sample" id="result-note" hidden></p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const element = (id) => document.getElementById(id);
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const drinkStyles = {
+      mojito: { color: '#b2ebae', liquid: 'mint-liquid', glassTop: .28 },
+      'sex-on-the-beach': { color: '#ffad82', liquid: 'sunset-liquid', glassTop: .29 },
+      tiramisu: { color: '#ecc19f', liquid: 'coffee-liquid', glassTop: .29 },
+      'old-fashioned': { color: '#ffd088', liquid: 'amber-liquid', glassTop: .42 }
+    };
+    const bottleDesigns = {
+      mojito: {
+        outline: 'M47 24H67V55C67 67 81 68 82 85L84 153Q84 164 74 165H40Q30 164 30 153L32 85C33 68 47 67 47 55Z',
+        highlight: 'M49 34v23c0 13-12 19-12 32v52m6 17q16 4 30 0',
+        edge: '#4e8c71', tint: '#d9f7be', spirit: '#74b589',
+        label: [33, 98, 48, 37, 3], text: 'MINT', level: 79, cap: 'url(#brass)',
+        ornament: 'M-6 2Q-5-6 7-7Q7 2-6 2Zm0 0L5-5'
+      },
+      'sex-on-the-beach': {
+        outline: 'M46 24H68V47C68 55 83 56 93 69C106 86 105 106 99 134L95 151Q93 161 81 162H33Q21 161 19 151L15 134C9 106 8 86 21 69C31 56 46 55 46 47Z',
+        highlight: 'M47 33v15c0 11-20 11-28 33q-7 20 0 43m10 27q27 11 56 0',
+        edge: '#832d3d', tint: '#ffa978', spirit: '#e75957',
+        label: [25, 90, 64, 43, 10], text: 'CITRUS', level: 76, cap: '#aa5754',
+        ornament: 'M-8 0H8M-6-3a6 6 0 0 1 12 0M0-11v2m-8 0 2 2m12 0 2-2'
+      },
+      tiramisu: {
+        outline: 'M42 24H72V46Q72 53 82 57C101 64 108 76 108 95V132Q108 149 92 153H22Q6 149 6 132V95C6 76 13 64 32 57Q42 53 42 46Z',
+        highlight: 'M45 33v14q0 10-13 14Q14 68 13 91v36m9 18q28 8 68 0',
+        edge: '#3f2737', tint: '#bd8d72', spirit: '#62362f',
+        label: [24, 84, 66, 47, 21], text: 'COFFEE', level: 67, cap: '#bd8d69',
+        ornament: 'M-5 1C-10-2-3-10 4-10C11-6 3 4-5 1ZM-5 1Q0-7 4-10'
+      },
+      'old-fashioned': {
+        outline: 'M44 24H70V54Q70 61 77 61H94Q102 61 102 69V147L93 159H21L12 147V69Q12 61 20 61H37Q44 61 44 54Z',
+        highlight: 'M47 34v22q0 10-9 10H24q-6 0-6 6v71l6 9h65m7-76v67l-7 9',
+        edge: '#78401c', tint: '#ffca74', spirit: '#bc631e',
+        label: [25, 86, 64, 42, 2], text: 'AMBER', level: 73, cap: '#c6a06c',
+        ornament: 'M-8-3-4-8H4L8-3 0 3ZM-8-3H8M-4-8 0 3 4-8'
+      }
+    };
+
+    function makeFlyingBottle(drink) {
+      const design = bottleDesigns[drink] ?? bottleDesigns['old-fashioned'];
+      const [x, y, width, height, radius] = design.label;
+      const flight = svgElement('svg', { class: 'flying-bottle', viewBox: '0 0 114 174', 'aria-hidden': 'true' });
+      flight.dataset.drink = bottleDesigns[drink] ? drink : 'old-fashioned';
+      flight.style.setProperty('--bottle-edge', design.edge);
+      flight.style.setProperty('--bottle-tint', design.tint);
+      flight.style.setProperty('--bottle-spirit', design.spirit);
+      flight.innerHTML = `
+        <defs>
+          <linearGradient id="bottle-shell">
+            <stop stop-color="var(--bottle-edge)"/><stop offset=".11" stop-color="var(--bottle-tint)" stop-opacity=".65"/>
+            <stop offset=".2" stop-color="#fff4dc" stop-opacity=".25"/><stop offset=".42" stop-color="var(--bottle-tint)" stop-opacity=".23"/>
+            <stop offset=".73" stop-color="var(--bottle-tint)" stop-opacity=".45"/><stop offset=".95" stop-color="var(--bottle-edge)"/>
+          </linearGradient>
+          <linearGradient id="bottle-fill" x2="0%" y2="100%">
+            <stop stop-color="var(--bottle-tint)"/><stop offset=".62" stop-color="var(--bottle-spirit)"/>
+            <stop offset="1" stop-color="var(--bottle-edge)"/>
+          </linearGradient>
+          <linearGradient id="bottle-paper" x2="100%" y2="80%">
+            <stop stop-color="var(--bottle-light)"/><stop offset=".44" stop-color="#fff1d9"/>
+            <stop offset="1" stop-color="var(--bottle-mid)"/>
+          </linearGradient>
+          <clipPath id="flying-bottle-interior"><path d="${design.outline}"/></clipPath>
+        </defs>
+        <path d="${design.outline}" fill="url(#bottle-shell)" stroke="#ffebc8" stroke-opacity=".68" stroke-width="1.4"/>
+        <g clip-path="url(#flying-bottle-interior)">
+          <path d="M1 ${design.level}Q57 ${design.level + 7} 113 ${design.level - 7}V171H1Z" fill="url(#bottle-fill)" opacity=".9"/>
+          <path d="M1 ${design.level}Q57 ${design.level + 7} 113 ${design.level - 7}" fill="none" stroke="#fff0c0" stroke-opacity=".62"/>
+          <path d="${design.highlight}" fill="none" stroke="#fff8d9" stroke-opacity=".76" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <path d="M45 24h24v7H45Z" fill="${design.cap}" stroke="#ffe7bb" stroke-opacity=".78"/>
+        <path d="M44 29h26" fill="none" stroke="#fff3ce" stroke-opacity=".75"/>
+        <ellipse cx="57" cy="22" rx="12" ry="3.5" fill="#271a1c" stroke="#f6d7a8" stroke-width="1.3"/>
+        <path d="M48 22q9-3 18 0" fill="none" stroke="#fff6d6" stroke-opacity=".76"/>
+        <g class="flight-cap">
+          <rect x="43" y="10" width="28" height="13" rx="3" fill="${design.cap}" stroke="#ffe7bb" stroke-width="1.1"/>
+          <path d="M47 13v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7" fill="none" stroke="#4b2d22" stroke-opacity=".44"/>
+          <path d="M47 12h20" fill="none" stroke="#fff3ca" stroke-opacity=".74"/>
+        </g>
+        <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="url(#bottle-paper)" stroke="#fff0cf"/>
+        <rect x="${x + 3}" y="${y + 3}" width="${width - 6}" height="${height - 6}" rx="${Math.max(1, radius - 2)}" fill="none" stroke="var(--bottle-dark)" stroke-opacity=".64" stroke-width=".75"/>
+        <path d="${design.ornament}" transform="translate(57 ${y + 17})" fill="none" stroke="var(--bottle-dark)" stroke-width="1.15"/>
+      `;
+      return flight;
+    }
+
+    const neutralStyle = { color: '#f7c784', liquid: 'amber-liquid', glassTop: .29 };
+    const styleFor = (drink) => drinkStyles[drink] ?? neutralStyle;
+    const glassFor = (drink) => drinkStyles[drink] ? `#${drink}-glass` : '#old-fashioned-glass';
+    const wait = (time) => new Promise((resolve) => setTimeout(resolve, reducedMotion.matches ? Math.min(time, 75) : time));
+
+    let mode = 'start';
+    let pours = [];
+    let scores = {};
+    let soundOn = false;
+    let audio;
+    let audioBus;
+    let recordings;
+    const clipFiles = ['pour', 'shake', 'serve'];
+    const playingEffects = new Set();
+    let soundSession = 0;
+    const musicVolume = .35;
+    const duckedMusicVolume = .20;
+    let musicGain;
+    let musicSource;
+    let musicOffset = 0;
+    let musicStartedAt = 0;
+    let musicDuckedUntil = 0;
+    let motionAllowed = false;
+    let motionDetected = false;
+    let lastAcceleration;
+
+    function svgElement(name, attrs) {
+      const node = document.createElementNS(svgNamespace, name);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      return node;
+    }
+
+    function showScreen(screen, focusId) {
+      element('bar').dataset.screen = screen;
+      for (const id of ['start', 'game', 'result']) element(id + '-screen').hidden = id !== screen;
+      window.scrollTo(0, 0);
+      element(focusId).focus({ preventScroll: true });
+    }
+
+    function updateCounter() {
+      element('count').textContent = `已倒 ${pours.length}／${QUIZ.questions.length} 瓶`;
+      const icons = QUIZ.questions.map((_, index) => {
+        const full = index < pours.length;
+        const icon = svgElement('svg', { viewBox: '0 0 14 22' });
+        icon.append(svgElement('use', { href: full ? '#bottle-full' : '#bottle-icon' }));
+        if (full) {
+          icon.classList.add('full');
+          icon.style.setProperty('--bottle-light', styleFor(pours[index]).color);
+        }
+        return icon;
+      });
+      element('status-icons').replaceChildren(...icons);
+    }
+
+    function makeAnswer(option) {
+      const item = document.createElement('li');
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'answer-card';
+      card.dataset.drink = option.drink;
+      card.textContent = option.text;
+      card.addEventListener('click', () => pourBottle(card, option.drink));
+      item.append(card);
+      return item;
+    }
+
+    function showQuestion() {
+      mode = 'question';
+      const question = QUIZ.questions[pours.length];
+      element('prompt').textContent = question.prompt;
+      element('answers').replaceChildren(...question.options.map(makeAnswer));
+      element('prompt').focus({ preventScroll: true });
+    }
+
+    function startGame() {
+      pours = [];
+      scores = Object.fromEntries(QUIZ.results.map((drink) => [drink.id, 0]));
+      element('layers').replaceChildren();
+      element('mixing').classList.remove('serving');
+      element('mixed-glass').toggleAttribute('hidden', true);
+      element('mixed-glass').classList.remove('filled');
+      element('cap').toggleAttribute('hidden', true);
+      element('shaker-shadow').toggleAttribute('hidden', false);
+      element('answers').hidden = false;
+      element('shake-actions').hidden = true;
+      updateCounter();
+      showScreen('game', 'prompt');
+      showQuestion();
+      lastAcceleration = undefined;
+      window.addEventListener('devicemotion', handleMotion);
+    }
+
+    function setSound() {
+      soundOn = !soundOn;
+      element('sound').setAttribute('aria-pressed', String(soundOn));
+      element('sound').title = soundOn ? '關閉音效' : '開啟音效';
+      element('sound-on').toggleAttribute('hidden', !soundOn);
+      element('sound-off').toggleAttribute('hidden', soundOn);
+      if (!soundOn) {
+        soundSession += 1;
+        for (const source of playingEffects) source.stop();
+        playingEffects.clear();
+        syncMusic();
+        if (musicGain) {
+          musicDuckedUntil = audio.currentTime;
+          musicGain.gain.cancelScheduledValues(musicDuckedUntil);
+          musicGain.gain.setValueAtTime(musicVolume, musicDuckedUntil);
+        }
+        return;
+      }
+      const Audio = window.AudioContext ?? window.webkitAudioContext;
+      if (!Audio) return;
+      if (!audio) {
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        audio = new Audio();
+        audioBus = audio.createGain();
+        audioBus.connect(audio.destination);
+        musicGain = audio.createGain();
+        musicGain.gain.value = musicVolume;
+        musicGain.connect(audio.destination);
+        recordings = new Map([...clipFiles, 'bgm'].map((name) => [
+          name, fetch(`sfx/${name === 'bgm' ? 'bgm_a' : name}.mp3`).then((response) => {
+            if (!response.ok) throw new Error(`音效載入失敗 (${response.status})`);
+            return response.arrayBuffer();
+          }).then((bytes) => audio.decodeAudioData(bytes)).catch((error) => {
+            console.warn(`無法播放音效 ${name}`, error);
+            return null;
+          })
+        ]));
+      }
+      syncMusic();
+    }
+
+    async function syncMusic() {
+      if (!audio) return;
+      if (!soundOn || document.hidden) {
+        if (musicSource) {
+          musicOffset = (musicOffset + audio.currentTime - musicStartedAt) % musicSource.buffer.duration;
+          musicSource.stop();
+          musicSource = null;
+        }
+        return;
+      }
+
+      // Resume within the speaker click, before waiting for the recording.
+      try {
+        await audio.resume();
+      } catch {
+        return;
+      }
+      const buffer = await recordings.get('bgm');
+      if (!buffer || !soundOn || document.hidden || musicSource || audio.state !== 'running') return;
+      musicSource = audio.createBufferSource();
+      musicSource.buffer = buffer;
+      musicSource.loop = true;
+      musicSource.connect(musicGain);
+      musicStartedAt = audio.currentTime;
+      musicSource.start(musicStartedAt, musicOffset);
+    }
+
+    function duckMusic(duration) {
+      const now = audio.currentTime;
+      musicDuckedUntil = Math.max(musicDuckedUntil, now + duration);
+      musicGain.gain.cancelScheduledValues(now);
+      musicGain.gain.setTargetAtTime(duckedMusicVolume, now, .025);
+      musicGain.gain.setTargetAtTime(musicVolume, musicDuckedUntil, .065);
+    }
+
+    async function playRecording(name) {
+      if (!soundOn || !audio) return;
+      const session = soundSession;
+      const clip = await recordings.get(name);
+      if (!clip || !soundOn || session !== soundSession || audio.state !== 'running') return;
+      const source = audio.createBufferSource();
+      source.buffer = clip;
+      source.connect(audioBus);
+      playingEffects.add(source);
+      source.addEventListener('ended', () => playingEffects.delete(source), { once: true });
+      if (name === 'pour' || name === 'shake') duckMusic(clip.duration);
+      source.start();
+    }
+
+    function centerOf(node) {
+      const rect = node.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    }
+
+    function pointInMixing(point) {
+      const rect = element('mixing').getBoundingClientRect();
+      return { x: point.x - rect.left, y: point.y - rect.top };
+    }
+
+    function showStream(from, to, color) {
+      const stream = element('stream');
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const path = `M${from.x},${from.y} Q${from.x + dx * .76},${from.y + dy * .08} ${to.x},${to.y}`;
+      stream.style.setProperty('--stream-color', color);
+      for (const line of stream.children) line.setAttribute('d', path);
+      stream.classList.add('flowing');
+    }
+
+    function hideStream() {
+      element('stream').classList.remove('flowing');
+    }
+
+    function addLayer(drink) {
+      const bottom = 188;
+      const height = Math.min(23, 138 / QUIZ.questions.length);
+      const base = bottom - (pours.length - 1) * height;
+      const layer = svgElement('rect', {
+        class: 'layer', x: 16, y: base, width: 108, height: 0, rx: 3,
+        fill: `url(#${styleFor(drink).liquid})`
+      });
+      element('layers').append(layer);
+      layer.getBoundingClientRect();
+      layer.setAttribute('y', base - height - 1);
+      layer.setAttribute('height', height + 1);
+    }
+
+    async function pourBottle(card, drink) {
+      if (mode !== 'question') return;
+      mode = 'pouring';
+      const mouth = pointInMixing(centerOf(element('mouth')));
+      const cardCenter = pointInMixing(centerOf(card));
+      const side = cardCenter.x < mouth.x ? -1 : 1;
+      const spout = { x: mouth.x + side * 29, y: mouth.y - 28 };
+      const flight = makeFlyingBottle(drink);
+      flight.style.left = `calc(50% + ${side * 29 - 57}px)`;
+      flight.style.bottom = `${element('mixing').clientHeight - spout.y - 152}px`;
+      card.classList.add('selected');
+      for (const option of element('answers').querySelectorAll('button')) option.disabled = true;
+      element('mixing').append(flight);
+
+      const tilted = `rotate(${-side * 108}deg)`;
+      const motion = reducedMotion.matches;
+      await flight.animate(motion ? [
+        { transform: tilted, opacity: 0 }, { transform: tilted, opacity: 1 }
+      ] : [
+        { transform: `translate(${side * 67}px, -76px) rotate(${side * 11}deg) scale(.84)`, opacity: 0 },
+        { opacity: 1, offset: .24 },
+        { transform: tilted, opacity: 1 }
+      ], { duration: motion ? 70 : 370, easing: 'cubic-bezier(.2,.72,.35,1)', fill: 'forwards' }).finished;
+
+      showStream(spout, mouth, styleFor(drink).color);
+      playRecording('pour');
+      await wait(160);
+      pours.push(drink);
+      scores[drink] = (scores[drink] ?? 0) + 1;
+      addLayer(drink);
+      updateCounter();
+      await wait(680);
+      hideStream();
+      await flight.animate([
+        { transform: tilted, opacity: 1 },
+        { transform: motion ? tilted : `translateY(-12px) ${tilted}`, opacity: 0 }
+      ], { duration: motion ? 70 : 210, easing: 'ease-out', fill: 'forwards' }).finished;
+      flight.remove();
+      if (pours.length < QUIZ.questions.length) {
+        showQuestion();
+      } else {
+        readyToShake();
+      }
+    }
+
+    function readyToShake() {
+      mode = 'ready';
+      element('prompt').textContent = '我把杯蓋蓋好了。';
+      element('answers').hidden = true;
+      element('cap').toggleAttribute('hidden', false);
+      element('shake-actions').hidden = false;
+      element('shake').hidden = false;
+      element('shake').disabled = false;
+      element('shake').textContent = '搖一搖！';
+      updateMotionControls();
+      element('shake').focus({ preventScroll: true });
+    }
+
+    function updateMotionControls() {
+      element('motion-hint').hidden = !motionDetected;
+      element('motion-enable').hidden = motionDetected || motionAllowed || typeof window.DeviceMotionEvent?.requestPermission !== 'function';
+    }
+
+    async function enableMotion() {
+      element('motion-enable').hidden = true;
+      try {
+        motionAllowed = await window.DeviceMotionEvent.requestPermission() === 'granted';
+      } catch {
+        motionAllowed = false;
+      }
+      if (mode === 'ready') element('shake').focus({ preventScroll: true });
+    }
+
+    function handleMotion(event) {
+      const direct = event.acceleration;
+      const acceleration = typeof direct?.x === 'number' ? direct : event.accelerationIncludingGravity;
+      if (!acceleration || ![acceleration.x, acceleration.y, acceleration.z].every(Number.isFinite)) return;
+      if (!motionDetected) {
+        motionDetected = true;
+        updateMotionControls();
+      }
+      if (mode === 'ready' && lastAcceleration) {
+        const change = Math.hypot(acceleration.x - lastAcceleration.x, acceleration.y - lastAcceleration.y, acceleration.z - lastAcceleration.z);
+        if (change > 15) shakeAndServe();
+      }
+      lastAcceleration = acceleration;
+    }
+
+    function pickWinner() {
+      let winner = QUIZ.results[0];
+      for (const drink of QUIZ.results) {
+        if (scores[drink.id] > scores[winner.id]) winner = drink;
+      }
+      return winner;
+    }
+
+    async function shakeAndServe() {
+      if (mode !== 'ready') return;
+      mode = 'shaking';
+      window.removeEventListener('devicemotion', handleMotion);
+      element('prompt').textContent = '搖酒中…';
+      element('shake').hidden = true;
+      element('shake').disabled = true;
+      element('motion-hint').hidden = true;
+      element('motion-enable').hidden = true;
+      const shaker = element('shaker-wrap');
+      shaker.classList.add('is-shaking');
+      playRecording('shake');
+      await wait(1200);
+      shaker.classList.remove('is-shaking');
+
+      mode = 'serving';
+      element('prompt').textContent = '我幫你倒進杯裡。';
+      const winner = pickWinner();
+      const style = styleFor(winner.id);
+      const mixedGlass = element('mixed-glass');
+      mixedGlass.style.setProperty('--drink-color', style.color);
+      element('mixed-drink').setAttribute('href', glassFor(winner.id));
+      mixedGlass.removeAttribute('hidden');
+      element('cap').toggleAttribute('hidden', true);
+      element('shaker-shadow').toggleAttribute('hidden', true);
+      element('mixing').classList.add('serving');
+      await wait(310);
+      const glass = mixedGlass.getBoundingClientRect();
+      showStream(pointInMixing(centerOf(element('mouth'))), pointInMixing({
+        x: glass.left + glass.width / 2,
+        y: glass.top + glass.height * (style.glassTop + .04)
+      }), style.color);
+      playRecording('serve');
+      mixedGlass.classList.add('filled');
+      const layers = element('layers');
+      for (const layer of layers.children) {
+        layer.setAttribute('y', 188);
+        layer.setAttribute('height', 0);
+      }
+      await wait(900);
+      hideStream();
+      showResult(winner);
+    }
+
+    function showResult(winner) {
+      mode = 'result';
+      element('result-screen').style.setProperty('--drink-color', styleFor(winner.id).color);
+      element('finished-drink').setAttribute('href', glassFor(winner.id));
+      element('result-name').textContent = winner.name;
+      element('description').textContent = winner.description;
+      element('flavor').textContent = winner.flavor;
+      element('flavor').hidden = !winner.flavor;
+      showScreen('result', 'result-name');
+    }
+
+    element('masthead').textContent = QUIZ.masthead;
+    element('title').textContent = QUIZ.title;
+    element('intro').textContent = QUIZ.intro;
+    for (const id of ['start-note', 'result-note']) {
+      element(id).textContent = QUIZ.sampleNote;
+      element(id).hidden = !QUIZ.sampleNote;
+    }
+    element('result-label').textContent = QUIZ.resultLabel;
+    element('book').textContent = QUIZ.bookingLabel;
+    element('book').href = QUIZ.bookingUrl;
+
+    element('start').addEventListener('click', startGame);
+    element('replay').addEventListener('click', startGame);
+    element('sound').addEventListener('click', setSound);
+    document.addEventListener('visibilitychange', syncMusic);
+    element('shake').addEventListener('click', shakeAndServe);
+    element('motion-enable').addEventListener('click', enableMotion);
+  </script>
+</body>
+</html>
